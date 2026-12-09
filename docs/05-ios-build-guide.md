@@ -35,20 +35,33 @@ brew install cocoapods
 
 ## 2. 빌드
 
+가장 간단한 방법은 원샷 스크립트입니다. 아래 단계를 순서대로 실행합니다.
+
 ```bash
-cd <이 저장소>/app
+git clone https://github.com/atozuser0224/vinil.git
+cd vinil/app
+bash build-ios.sh
+```
+
+스크립트가 하는 일: 도구 확인 → `npm install` → `prototype/` → `www/` 동기화 → `ios/` 최초 생성 → `cap sync` → 설정 점검 → Xcode 열기.
+
+수동으로 하려면 같은 순서입니다.
+
+```bash
+cd app
 npm install                 # postinstall이 prototype/ → www/ 복사까지 수행
-npm run cap:add:ios         # ios/ 최초 생성 (1회만)
-npm run cap:sync            # 웹 자산 동기화 + 네이티브 설정 반영
-npm run cap:open            # Xcode 열림
+npx cap add ios             # ios/ 최초 생성 (1회만)
+npx cap sync ios            # 웹 자산 동기화 + 네이티브 설정 반영
+npx cap open ios            # Xcode 열림
 ```
 
 Xcode에서:
-1. Signing & Capabilities → Team을 본인 계정으로 설정
+1. Signing & Capabilities → Team을 본인 계정으로 설정 (또는 `node xcode-sign/apply-signing.mjs "TEAM_ID"`)
 2. 대상 기기를 iPad 시뮬레이터 또는 실기기로 선택
 3. Run (⌘R)
 
 > `ios/` 폴더는 git에 넣지 않습니다(`.gitignore`). 최초 생성은 각 개발자 머신에서 1회.
+> 설정 파일은 `capacitor.config.json`입니다. TypeScript 의존성 없이 동작하려고 `.ts` 대신 JSON을 씁니다.
 
 ---
 
@@ -121,7 +134,7 @@ Xcode에서:
 ## 6. 검증 체크리스트 (맥에서 채워주세요)
 
 - [ ] `npm install` 성공
-- [ ] `npm run cap:add:ios` 성공 (ios/ 생성)
+- [ ] `npx cap add ios` 성공 (ios/ 생성)
 - [ ] Xcode 빌드 성공
 - [ ] 시뮬레이터 실행 → 앱 아이콘/스플래시 정상
 - [ ] **유튜브 재생 성공 또는 Error 153 확인** ← 가장 중요

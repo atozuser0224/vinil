@@ -1,13 +1,25 @@
-# VINIL — 아이패드 바이닐 플레이어 (디자인 시안 패키지)
+# VINIL — 아이패드 바이닐 플레이어
 
 유튜브 링크를 붙여넣으면 그 노래가 아이패드 위 턴테이블에서 판이 되어 돌아가는 앱의 **기획 + 디자인 시안 + 동작 프로토타입 + 네이티브 빌드 구성**입니다.
 
 > **한 줄 정의** — 링크 한 줄, 판 한 장.
 > 영상은 바이닐 중앙 레이블 안에서 원형으로 재생됩니다. (유튜브 임베드 정책상 플레이어를 숨길 수 없어서, 제약을 디자인의 중심으로 끌어왔습니다.)
 
+```
+저장소   https://github.com/atozuser0224/vinil
+클론     git clone https://github.com/atozuser0224/vinil.git
+```
+
 ## 아이패드에 설치하려면
 
-**[PROMPT.md](PROMPT.md)** 를 열고 프롬프트 블록을 맥에서 AI에게 붙여넣으세요. 빌드부터 아이패드 설치까지 한 번에 진행합니다. 상세 절차와 증상별 해결은 [docs/06-one-prompt-build.md](docs/06-one-prompt-build.md).
+```bash
+git clone https://github.com/atozuser0224/vinil.git
+cd vinil
+```
+
+그다음 **[PROMPT.md](PROMPT.md)** 를 열고 프롬프트 블록을 맥에서 AI에게 붙여넣으세요. 클론부터 아이패드 설치까지 한 번에 진행합니다. 상세 절차와 증상별 해결은 [docs/06-one-prompt-build.md](docs/06-one-prompt-build.md).
+
+> 저장소에는 `app/www/`, `app/ios/`, `node_modules/`가 없습니다. 빌드 스크립트가 `prototype/`에서 생성합니다. **`app/`에서 `bash build-ios.sh`를 먼저 실행**하세요.
 
 ---
 
@@ -93,7 +105,7 @@ vinil/
 │  └─ serve.mjs               로컬 정적 서버
 ├─ app/                       Capacitor 래퍼 (iOS)
 │  ├─ build-ios.sh            원샷 빌드 스크립트
-│  ├─ capacitor.config.ts     iosScheme=https, 유튜브 도메인 허용
+│  ├─ capacitor.config.json   iosScheme=https, 유튜브 도메인 허용
 │  ├─ xcode-sign/apply-signing.mjs  팀ID 자동 설정
 │  ├─ scripts/sync-web.mjs    prototype/ → app/www 복사
 │  └─ package.json
