@@ -1,0 +1,50 @@
+name: Deploy prototype to Pages
+
+# prototype/ 폴더만 정적 사이트로 배포한다.
+# 저장소 구조(문서·앱 래퍼)는 그대로 두고, 웹 앱만 공개한다.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'prototype/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: prototype/ 를 배포 루트로 복사
+        run: |
+          mkdir -p _site
+          cp -r prototype/. _site/
+          # 개발용 서버·아이콘 생성기는 배포하지 않는다
+          rm -f _site/serve.mjs _site/make-icons.mjs
+
+      - name: 필수 파일 확인
+        run: |
+          for f in index.html youtube.html manifest.webmanifest sw.js apple-touch-icon.png; do
+            test -f "_site/$f" || { echo "::error::_site/$f 누락"; exit 1; }
+          done
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
