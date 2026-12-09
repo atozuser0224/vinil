@@ -1,0 +1,53 @@
+name: Deploy VINIL to Pages
+
+# prototype/ 폴더만 정적 사이트로 배포한다.
+# 아이패드 사파리에서 URL만 열면 바로 쓸 수 있다.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'prototype/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: prototype/ 를 배포 루트로 준비
+        run: |
+          mkdir -p _site
+          cp -r prototype/. _site/
+          # 개발용 서버·아이콘 생성기는 배포하지 않는다
+          rm -f _site/serve.mjs _site/make-icons.mjs
+          # 파일 목록 확인용
+          ls -la _site
+
+      - name: 필수 파일 확인
+        run: |
+          for f in index.html youtube.html manifest.webmanifest sw.js apple-touch-icon.png icon-192.png icon-512.png; do
+            test -f "_site/$f" || { echo "::error::_site/$f 누락"; exit 1; }
+          done
+          echo "필수 자산 7종 확인 완료"
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
