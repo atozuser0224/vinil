@@ -1,0 +1,23 @@
+{
+  "appId": "dev.vinil.app",
+  "appName": "VINIL",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "ios": {
+    "contentInset": "never",
+    "limitsNavigationsToAppBoundDomains": false,
+    "backgroundColor": "#0E0C0B"
+  },
+  "server": {
+    "iosScheme": "https",
+    "hostname": "vinil.local",
+    "allowNavigation": [
+      "*.youtube.com",
+      "*.youtube-nocookie.com",
+      "*.ytimg.com",
+      "*.googlevideo.com",
+      "*.google.com",
+      "*.gstatic.com"
+    ]
+  }
+}

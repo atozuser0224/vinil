@@ -91,16 +91,22 @@ step "4/5 재생 경로 점검"
 
 node - <<'JS'
 const fs = require('fs');
-const cfg = fs.readFileSync('capacitor.config.ts', 'utf8');
+let cfg;
+try {
+  cfg = JSON.parse(fs.readFileSync('capacitor.config.json', 'utf8'));
+} catch (e) {
+  console.log(`  \x1b[31m✗\x1b[0m capacitor.config.json 파싱 실패: ${e.message}`);
+  process.exit(1);
+}
+const nav = (cfg.server && cfg.server.allowNavigation) || [];
 const checks = [
-  ['appId', /appId:\s*'dev\.vinil\.app'/],
-  ['iosScheme https', /iosScheme:\s*'https'/],
-  ['유튜브 도메인 허용', /youtube\.com'/],
-  ['webDir www', /webDir:\s*'www'/]
+  ['appId', cfg.appId === 'dev.vinil.app'],
+  ['iosScheme https', cfg.server && cfg.server.iosScheme === 'https'],
+  ['유튜브 도메인 허용', nav.some((d) => d.includes('youtube.com'))],
+  ['webDir www', cfg.webDir === 'www']
 ];
 let bad = 0;
-for (const [name, re] of checks) {
-  const pass = re.test(cfg);
+for (const [name, pass] of checks) {
   console.log(`  ${pass ? '\x1b[32m✓\x1b[0m' : '\x1b[31m✗\x1b[0m'} ${name}`);
   if (!pass) bad++;
 }
