@@ -1,6 +1,8 @@
 # 맥에서 프롬프트 하나로 아이패드에 설치하기
 
-이 문서 한 장만 있으면 됩니다. 맥 앞에 앉은 사람이 아래 **프롬프트 블록**을 복사해 AI에게 붙여넣으면, 빌드부터 아이패드 설치까지 끝냅니다.
+이 문서 한 장만 있으면 됩니다. 맥 앞에 앉은 사람이 아래 **프롬프트 블록**을 복사해 AI에게 붙여넣으면, 클론부터 아이패드 설치까지 끝냅니다.
+
+> 저장소: `https://github.com/atozuser0224/vinil.git` (공개)
 
 ---
 
@@ -9,10 +11,14 @@
 ```text
 VINIL이라는 웹앱을 아이패드 네이티브 앱으로 빌드해서 내 아이패드에 설치해줘.
 
-저장소 위치: 이 폴더 (app/의 부모가 저장소 루트야)
-목표: Mac에서 빌드하고, USB로 연결한 아이패드에 직접 설치까지. 배포는 안 해도 돼.
+저장소: https://github.com/atozuser0224/vinil.git
+목표: Mac에서 클론→빌드하고, USB로 연결한 아이패드에 직접 설치까지. 배포는 안 해도 돼.
 
 다음 순서로 진행해줘:
+
+0) 클론
+   git clone https://github.com/atozuser0224/vinil.git
+   cd vinil
 
 1) 환경 확인
    - node 20 이상, Xcode, CocoaPods가 있는지 확인
@@ -27,7 +33,7 @@ VINIL이라는 웹앱을 아이패드 네이티브 앱으로 빌드해서 내 �
 3) 서명 설정
    - Xcode > Settings > Accounts 에서 내 Apple ID의 Team ID를 확인해줘
    - 확인했으면: node xcode-sign/apply-signing.mjs "TEAM_ID" dev.vinil.app
-   - 무료 계정이면 Personal Team을 선택 (7일마다 재설치 필요하다고 안내해줘)
+   - 무료 계정이면 7일마다 재설치가 필요하다고 안내해줘
 
 4) 아이패드 연결 확인
    - xcrun xctrace list devices 로 내 아이패드가 보이는지 확인
