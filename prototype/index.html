@@ -959,7 +959,8 @@ svg{display:block}
       timer: 0,
       watchdog: 0,
       apiPromise: null,
-      mode: 'api'              // api | iframe
+      mode: 'api',              // api | iframe
+      playRetries: 0            // iframe 모드에서 늦은 PAUSED 이벤트 재시도 횟수
     }
   };
 
@@ -1575,6 +1576,7 @@ svg{display:block}
     state.yt.videoId = null;
     state.yt.status = 'idle';
     state.yt.mode = 'api';
+    state.yt.playRetries = 0;
     state.yt.blockedVideoId = null;
     state.yt.reason = '';
     state.liveDuration = 0;
@@ -2075,6 +2077,15 @@ svg{display:block}
           }
         }
         renderDeck();
+        // 판 생성 직후 자동 재생처럼, 프레임이 준비되기 전에 보낸 play 명령은
+        // 유실된다. 준비 완료 시점에 재생 의사가 남아 있으면 다시 지시한다.
+        if (state.yt.wantPlay) {
+          setTimeout(function () {
+            if (state.yt.wantPlay && state.yt.mode === 'iframe') {
+              ytPost(document.getElementById('ytFrame'), 'play');
+            }
+          }, 300);
+        }
         return;
       }
 
@@ -2088,9 +2099,24 @@ svg{display:block}
           state.playing = true;
           state.started = true;
           state.yt.ended = false;
+          state.yt.playRetries = 0;
           clearTimeout(state.yt.watchdog);
         } else if (d.vinilState === 2) {
-          if (state.playing) state.playing = false;
+          // 재생을 원하고 있는데 PAUSED가 오면, 플레이어 초기화 과정의 늦게 도착한
+          // 이벤트다(사용자가 멈춘 것이 아니다). 상태를 뒤집지 말고 재생을 다시 지시한다.
+          if (state.yt.wantPlay) {
+            if ((state.yt.playRetries || 0) < 3) {
+              state.yt.playRetries = (state.yt.playRetries || 0) + 1;
+              setTimeout(function () {
+                if (state.yt.wantPlay && state.yt.mode === 'iframe') {
+                  ytPost(document.getElementById('ytFrame'), 'play');
+                }
+              }, 250);
+              return;
+            }
+          } else if (state.playing) {
+            state.playing = false;
+          }
         } else if (d.vinilState === 0) {
           state.playing = false;
           state.started = true;
