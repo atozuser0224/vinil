@@ -981,7 +981,8 @@ svg{display:block}
     return [
       { id: 'seed-queen', videoId: 'fJ9rUzIMcZQ', title: 'Bohemian Rhapsody', channel: 'Queen Official', duration: '5:59', addedAt: now - 3000 },
       { id: 'seed-rick', videoId: 'dQw4w9WgXcQ', title: 'Never Gonna Give You Up', channel: 'Rick Astley', duration: '3:33', addedAt: now - 2000 },
-      { id: 'seed-lofi', videoId: 'jfKfPfyJRdk', title: 'lofi hip hop radio', channel: 'Lofi Girl', duration: 'LIVE', addedAt: now - 1000 }
+      // 라이브 방송은 임베드가 막히는 경우가 많아(error 150) 일반 영상으로 둔다.
+      { id: 'seed-lucky', videoId: '5NV6Rdv1a3I', title: 'Get Lucky', channel: 'Daft Punk', duration: '4:09', addedAt: now - 1000 }
     ];
   }
 
