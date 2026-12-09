@@ -17,9 +17,23 @@ git clone https://github.com/atozuser0224/vinil.git
 cd vinil
 ```
 
-그다음 **[PROMPT.md](PROMPT.md)** 를 열고 프롬프트 블록을 맥에서 AI에게 붙여넣으세요. 클론부터 아이패드 설치까지 한 번에 진행합니다. 상세 절차와 증상별 해결은 [docs/06-one-prompt-build.md](docs/06-one-prompt-build.md).
+| 도구 | 넘길 프롬프트 | 특징 |
+|---|---|---|
+| **안티그래비티** | **[ANTIGRAVITY.md](ANTIGRAVITY.md)** | 터미널만으로 빌드~설치~실행. **Xcode 창을 열지 않음** |
+| 일반 AI 어시스턴트 | [PROMPT.md](PROMPT.md) | Xcode를 열어 ⌘R 하는 경로 |
 
-> 저장소에는 `app/www/`, `app/ios/`, `node_modules/`가 없습니다. 빌드 스크립트가 `prototype/`에서 생성합니다. **`app/`에서 `bash build-ios.sh`를 먼저 실행**하세요.
+안티그래비티는 GUI를 조작할 수 없으므로 `app/deploy-ios.sh`가 `xcodebuild` → `devicectl install` → `devicectl launch`를 대신 수행합니다. 사람이 직접 할 일은 5가지뿐입니다(Apple ID 로그인, USB 연결·신뢰, Developer Mode, 무료 계정 최초 1회 ⌘R).
+
+수동으로 하려면:
+
+```bash
+cd app
+bash build-ios.sh     # Xcode를 열어 ⌘R
+# 또는
+bash deploy-ios.sh --team ABCDE12345   # 터미널만으로 설치·실행
+```
+
+> 저장소에는 `app/www/`, `app/ios/`, `node_modules/`가 없습니다. 스크립트가 `prototype/`에서 생성합니다.
 
 ---
 
@@ -27,7 +41,8 @@ cd vinil
 
 | 순서 | 문서 | 내용 | 소요 |
 |---|---|---|---|
-| ⓪ | **[PROMPT.md](PROMPT.md)** | 맥에서 프롬프트 하나로 아이패드 설치 | 20분 |
+| ⓪ | **[ANTIGRAVITY.md](ANTIGRAVITY.md)** | 안티그래비티에 붙여넣는 무인 설치 프롬프트 | 20분 |
+| ⓪ | **[PROMPT.md](PROMPT.md)** | 일반 AI용 프롬프트 (Xcode ⌘R 경로) | 20분 |
 | ① | **[프로토타입 열기](prototype/index.html)** | 실제로 만질 수 있는 화면 (링크 입력 → 판 생성 → 바늘 내리기) | 3분 |
 | ② | [01-proposal.md](docs/01-proposal.md) | 왜 만드는가, 누구를 위한가, 무엇이 다른가 | 10분 |
 | ③ | [02-screens.md](docs/02-screens.md) | 화면 6개 정의서 (레이아웃 수치·상태·제스처) | 15분 |
@@ -76,7 +91,8 @@ python -m http.server 5181 --directory C:\Users\wagwa\vinil\prototype
 
 ```bash
 cd app
-bash build-ios.sh     # 의존성·동기화·ios 생성·cap sync를 한 번에
+bash build-ios.sh      # 의존성·동기화·ios 생성·cap sync 후 Xcode 열기 (⌘R)
+bash deploy-ios.sh     # Xcode 없이 빌드→서명→설치→실행 (에이전트/무인용)
 ```
 
 **재생 경로가 두 개인 이유**: 일반 브라우저는 YouTube IFrame API를 직접 쓰고(검증 완료), WKWebView 앱 셸은 `youtube.html` 프록시를 씁니다(검증 완료). WKWebView에서 API를 직접 쓰면 유튜브가 출처를 검증하지 못해 `Error 153`을 반환하는 사례가 있어, 앱이 환경을 감지해 자동 전환합니다. [03-technical-review.md §5.2](docs/03-technical-review.md)
@@ -85,7 +101,8 @@ bash build-ios.sh     # 의존성·동기화·ios 생성·cap sync를 한 번에
 
 ```
 vinil/
-├─ PROMPT.md                  ★ 맥에서 프롬프트 하나로 빌드
+├─ ANTIGRAVITY.md             ★ 안티그래비티용 무인 설치 프롬프트
+├─ PROMPT.md                  ★ 일반 AI용 프롬프트 (Xcode ⌘R 경로)
 ├─ README.md                  ← 지금 이 문서
 ├─ docs/
 │  ├─ 00-design-system.md     디자인 정본 (토큰·모션·카피)
@@ -94,7 +111,8 @@ vinil/
 │  ├─ 03-technical-review.md  기술 검토 (제약·검증 기록)
 │  ├─ 04-mvp-plan.md          MVP 범위·일정·리스크
 │  ├─ 05-ios-build-guide.md   TestFlight/App Store 배포 가이드
-│  └─ 06-one-prompt-build.md  프롬프트 빌드 상세 + 증상별 해결
+│  ├─ 06-one-prompt-build.md  프롬프트 빌드 상세 + 증상별 해결
+│  └─ 07-antigravity-prompt.md 안티그래비티 경로 상세 (동작 원리·exit code)
 ├─ prototype/                 웹 자산 (단일 출처)
 │  ├─ index.html              앱 본체
 │  ├─ youtube.html            유튜브 프록시 (WKWebView 대응)
@@ -104,7 +122,8 @@ vinil/
 │  ├─ make-icons.mjs          아이콘 생성기 (의존성 없음)
 │  └─ serve.mjs               로컬 정적 서버
 ├─ app/                       Capacitor 래퍼 (iOS)
-│  ├─ build-ios.sh            원샷 빌드 스크립트
+│  ├─ build-ios.sh            빌드 + Xcode 열기 (수동 ⌘R 경로)
+│  ├─ deploy-ios.sh           무인 빌드·서명·설치·실행 (에이전트 경로)
 │  ├─ capacitor.config.json   iosScheme=https, 유튜브 도메인 허용
 │  ├─ xcode-sign/apply-signing.mjs  팀ID 자동 설정
 │  ├─ scripts/sync-web.mjs    prototype/ → app/www 복사
