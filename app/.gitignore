@@ -1,0 +1,9 @@
+node_modules/
+dist/
+www/
+ios/App/Pods/
+ios/App/App.xcworkspace/xcuserdata/
+ios/App/App.xcodeproj/xcuserdata/
+ios/App/build/
+*.xcuserstate
+.DS_Store

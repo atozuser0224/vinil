@@ -1,0 +1,26 @@
+# 의존성
+node_modules/
+
+# 빌드 산출물 (prototype/ 이 유일한 소스)
+app/www/
+
+# Capacitor iOS 네이티브 프로젝트 (각자 맥에서 cap add ios 로 생성)
+app/ios/
+
+# macOS
+.DS_Store
+._*
+
+# 에디터
+.vscode/
+.idea/
+*.swp
+
+# 로그·임시
+*.log
+.env
+.env.*
+
+# Xcode 사용자 상태
+xcuserdata/
+*.xcuserstate
